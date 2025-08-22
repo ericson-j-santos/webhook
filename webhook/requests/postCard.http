@@ -1,0 +1,10 @@
+### Posta um Adaptive Card no Teams (DEV)
+# Use a extensão "REST Client" do VS Code e crie um arquivo .env com TEAMS_WEBHOOK_URL
+# ou substitua manualmente a variável abaixo.
+
+@TEAMS_WEBHOOK_URL={{FLOW_TRIGGER_URL}}
+
+POST {{TEAMS_WEBHOOK_URL}}
+Content-Type: application/json
+
+< ../flows-src/card_approval.json

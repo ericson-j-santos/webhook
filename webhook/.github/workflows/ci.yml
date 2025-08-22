@@ -1,0 +1,73 @@
+name: ci
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements*.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install deps
+        run: |
+          pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+          if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
+          pip install ruff black mypy pytest coverage jsonschema
+
+      - name: Lint (ruff)
+        run: ruff check .
+
+      - name: Format check (black)
+        run: black --check .
+
+      - name: Type check (mypy) — strict-ish
+        run: mypy --strict src
+
+      - name: Unit tests (coverage enforced)
+        run: |
+          pytest --maxfail=1 --disable-warnings --junitxml=report.xml --cov=src --cov-report=xml
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          t=ET.parse('coverage.xml').getroot()
+          rate=float(t.get('line-rate', '0'))
+          threshold=0.80
+          print(f"Coverage line-rate={rate:.2%} (threshold={threshold:.0%})")
+          import sys
+          sys.exit(0 if rate>=threshold else 1)
+          PY
+
+      - name: Validate card schemas
+        run: python scripts/validate_cards.py
+
+      - name: Generate SBOM (Syft)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh | sh -s -- -b /usr/local/bin
+          syft dir:. -o json > sbom.json
+
+      - name: Upload artifacts (reports)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-reports
+          path: |
+            report.xml
+            coverage.xml
+            sbom.json

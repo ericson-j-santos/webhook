@@ -43,7 +43,7 @@ session.mount("http://", adapter)
 
 # ─── Leitura de ENV vars (compliance & governança) ───────────────────────────
 TEAMS_WEBHOOK_URL = os.getenv("TEAMS_WEBHOOK_URL")
-FLOW_TRIGGER_URL  = "https://default6d09c88c0617490c8329305e577684.bc.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/0e49b601eca8492ea8b3c03d825c1ad9/triggers/manual/paths/invoke/?api-version=1" # URL do trigger “When a Teams webhook request is received”
+FLOW_TRIGGER_URL  = "" # URL do trigger “When a Teams webhook request is received”
 FLOW_TRIGGER_KEY  = os.getenv("FLOW_TRIGGER_KEY")  # não usado para ‘Anyone’
 DELAY_INTERVAL    = int(os.getenv("DELAY_INTERVAL", "60"))  # timebox em segundos
 
@@ -143,7 +143,7 @@ if __name__ == "__main__":
 
 # # URL do gatilho Teams Webhook (Anyone → sem auth extra)
 # # export 
-# FLOW_TRIGGER_URL="https://default6d09c88c0617490c8329305e577684.bc.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/0e49b601eca8492ea8b3c03d825c1ad9/triggers/manual/paths/invoke/?api-version=1"
+# FLOW_TRIGGER_URL=""
 
 # # # Não defina FLOW_TRIGGER_KEY quando usar 'Anyone'
 # # unset FLOW_TRIGGER_KEY

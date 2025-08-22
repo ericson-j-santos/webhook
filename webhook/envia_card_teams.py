@@ -73,7 +73,7 @@ def send_adaptive_card(webhook_url: str, card_payload: Dict[str, Any]) -> None:
 def main():
     # URL do Webhook armazenada em variável de ambiente
     # webhook_url = os.getenv("TEAMS_WEBHOOK_URL")
-    webhook_url = "https://default6d09c88c0617490c8329305e577684.bc.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/0e49b601eca8492ea8b3c03d825c1ad9/triggers/manual/paths/invoke/?api-version=1"
+    webhook_url = " "
     if not webhook_url:
         logger.critical("Variável de ambiente TEAMS_WEBHOOK_URL não definida.")
         return

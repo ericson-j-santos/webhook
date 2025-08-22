@@ -1,8 +1,7 @@
 import json
 import requests
 
-FLOW_URL = "https://default6d09c88c0617490c8329305e577684.bc.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/5e17dd7a595641d98ea75baf2f2cf636/triggers/manual/paths/invoke/?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=nO_Sp56-wUx-0STu4-O2wLiTSyYoE9HLZ0B35jg4Quk"
-  # URL do seu trigger
+FLOW_URL = ''
 
 payload = {
     "type": "message",

@@ -1,0 +1,64 @@
+{
+    "$schema": "https://schemas.microsoft.com/office/teams/schema/1.15/MicrosoftTeams.Cards.AdaptiveCard.json",
+    "type": "AdaptiveCard",
+    "version": "1.5",
+    "body": [
+        {
+            "type": "TextBlock",
+            "text": "Aprovação de Solicitação",
+            "weight": "Bolder",
+            "size": "Large"
+        },
+        {
+            "type": "FactSet",
+            "facts": [
+                {
+                    "title": "Solicitação:",
+                    "value": "${request_id}"
+                },
+                {
+                    "title": "Solicitante:",
+                    "value": "${requester_name}"
+                },
+                {
+                    "title": "Valor:",
+                    "value": "${amount}"
+                },
+                {
+                    "title": "Data:",
+                    "value": "${requested_at}"
+                }
+            ]
+        },
+        {
+            "type": "TextBlock",
+            "text": "Detalhes:",
+            "weight": "Bolder",
+            "spacing": "Medium"
+        },
+        {
+            "type": "TextBlock",
+            "text": "${details}",
+            "wrap": true
+        }
+    ],
+    "actions": [
+        {
+            "type": "Action.Submit",
+            "title": "Aprovar",
+            "data": {
+                "action": "approve",
+                "request_id": "${request_id}"
+            }
+        },
+        {
+            "type": "Action.Submit",
+            "title": "Reprovar",
+            "style": "destructive",
+            "data": {
+                "action": "reject",
+                "request_id": "${request_id}"
+            }
+        }
+    ]
+}

@@ -1,0 +1,70 @@
+{
+    "$id": "https://example.com/schemas/card.schema.json",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Adaptive Card - Approval (mínimo)",
+    "type": "object",
+    "required": [
+        "type",
+        "version",
+        "body",
+        "actions"
+    ],
+    "properties": {
+        "type": {
+            "const": "AdaptiveCard"
+        },
+        "version": {
+            "type": "string",
+            "pattern": "^(1\\.[2-9]|[2-9]\\.\\d+)$"
+        },
+        "body": {
+            "type": "array",
+            "minItems": 1
+        },
+        "actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": [
+                    "type",
+                    "title",
+                    "data"
+                ],
+                "properties": {
+                    "type": {
+                        "enum": [
+                            "Action.Submit",
+                            "Action.OpenUrl"
+                        ]
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "style": {
+                        "type": "string"
+                    },
+                    "data": {
+                        "type": "object",
+                        "required": [
+                            "request_id"
+                        ],
+                        "properties": {
+                            "action": {
+                                "type": "string"
+                            },
+                            "request_id": {
+                                "type": "string",
+                                "minLength": 1
+                            }
+                        },
+                        "additionalProperties": true
+                    }
+                },
+                "additionalProperties": true
+            }
+        }
+    },
+    "additionalProperties": true
+}
