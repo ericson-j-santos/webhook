@@ -1,0 +1,171 @@
+###############################################################################
+# SISTEMA OPERACIONAL
+###############################################################################
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+._*
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+# Linux
+*~
+
+###############################################################################
+# IDEs / EDITORES
+###############################################################################
+# VS Code (mantém apenas configs úteis ao time)
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# JetBrains / PyCharm
+.idea/
+*.iml
+
+# Outros
+.history/
+*.swp
+*.swo
+
+###############################################################################
+# SEGREDOS / CONFIG LOCAL (LGPD by design)
+###############################################################################
+.env
+.env.*
+!.env.example
+*.secret
+secrets*.json
+*.pem
+*.key
+*.pfx
+*.cer
+*.crt
+local.settings.json
+# Direnv
+.envrc
+
+###############################################################################
+# PYTHON
+###############################################################################
+__pycache__/
+*.py[cod]
+*$py.class
+# Virtualenvs
+.venv*/
+venv*/
+env*/
+# Build/Distribuição
+build/
+dist/
+wheelhouse/
+*.egg-info/
+.eggs/
+# Testes / Cobertura
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.cache/
+# Tipagem/Lint
+.mypy_cache/
+.pytype/
+.ruff_cache/
+.tox/
+.nox/
+# Jupyter
+.ipynb_checkpoints/
+
+###############################################################################
+# NODE / FRONT (caso exista tooling auxiliar)
+###############################################################################
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnp/
+.pnp.js
+# Build estático
+dist-*/ 
+public/*
+!.keep
+
+###############################################################################
+# LOGS / TELEMETRIA / DUMPS
+###############################################################################
+logs/
+*.log
+*.log.*
+*.trace
+*.dmp
+
+###############################################################################
+# BANCOS / ARQUIVOS LOCAIS (não versionar runtime)
+###############################################################################
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+# Permitir migrações se houver diretório dedicado
+!migrations/**
+
+###############################################################################
+# BINÁRIOS / DRIVERS / ARTEFATOS EMPACOTADOS
+###############################################################################
+# Evitar drivers e executáveis no repositório
+chromedriver*
+geckodriver*
+*.exe
+*.dll
+*.so
+*.dylib
+*.bin
+
+# Zips e pacotes (permitir apenas em releases/)
+*.zip
+*.7z
+*.rar
+!/releases/**
+!/artifacts/**
+# Mantém blueprint/export do Flow se você salvar “fonte” em JSON/YAML
+# Ex.: /flows-src/*.json (descomente se usar)
+# !flows-src/**
+# !connectors-src/**
+
+###############################################################################
+# POWER PLATFORM / POWER AUTOMATE (artefatos gerados)
+###############################################################################
+# Pacotes de exportação do Power Automate/Apps
+*.msapp
+*.msappsourcecontrol
+*.msapp.data
+# Se quiser versionar pacotes, use /releases/ e libere com a regra acima
+
+###############################################################################
+# TEMP / CACHES / LIXO OPERACIONAL
+###############################################################################
+tmp/
+temp/
+.cache/
+~$*
+*.tmp
+*.bak
+*.orig
+*.rej
+
+###############################################################################
+# TESTES DE API / DOCS QUE DEVEM FICAR
+###############################################################################
+# Mantenha arquivos de teste de requisições e documentação local
+!.http
+*.restclient-history
+!docs/**
+!.github/**

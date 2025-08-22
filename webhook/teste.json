@@ -1,0 +1,58 @@
+{
+    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+    "type": "AdaptiveCard",
+    "version": "1.4",
+    "body": [
+        {
+            "type": "TextBlock",
+            "text": "Solicitação de Nova Demanda",
+            "weight": "Bolder",
+            "size": "Medium"
+        },
+        {
+            "type": "Input.Text",
+            "id": "titulo",
+            "placeholder": "Título da demanda"
+        },
+        {
+            "type": "Input.Text",
+            "id": "descricao",
+            "placeholder": "Descrição detalhada",
+            "isMultiline": true
+        },
+        {
+            "type": "Input.ChoiceSet",
+            "id": "prioridade",
+            "style": "expanded",
+            "choices": [
+                {
+                    "title": "Alta",
+                    "value": "Alta"
+                },
+                {
+                    "title": "Média",
+                    "value": "Média"
+                },
+                {
+                    "title": "Baixa",
+                    "value": "Baixa"
+                }
+            ]
+        },
+        {
+            "type": "Input.Date",
+            "id": "prazo"
+        },
+        {
+            "type": "Input.Text",
+            "id": "responsavel",
+            "placeholder": "E-mail do responsável"
+        }
+    ],
+    "actions": [
+        {
+            "type": "Action.Submit",
+            "title": "Criar Demanda"
+        }
+    ]
+}
