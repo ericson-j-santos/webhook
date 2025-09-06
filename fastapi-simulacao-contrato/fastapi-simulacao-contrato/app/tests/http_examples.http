@@ -1,0 +1,42 @@
+### Health
+GET http://127.0.0.1:8000/health
+
+### Listar contratos (mock)
+GET http://127.0.0.1:8000/contracts
+
+### Simular contrato (aprovado)
+POST http://127.0.0.1:8000/simulate
+Content-Type: application/json
+
+{
+  "cpf": "12345678901",
+  "product": "CONSIGNADO",
+  "principal": 15000,
+  "term_months": 36,
+  "annual_rate": 22.5,
+  "customer_score": 720
+}
+
+### Simular contrato (reprovado por score)
+POST http://127.0.0.1:8000/simulate
+Content-Type: application/json
+
+{
+  "cpf": "00011122233",
+  "product": "FGTS",
+  "principal": 5000,
+  "term_months": 12,
+  "annual_rate": 18.0,
+  "customer_score": 420
+}
+
+### Enviar e-mail (simulado)
+POST http://127.0.0.1:8000/email/send
+Content-Type: application/json
+
+{
+  "to": "cliente@example.com",
+  "subject": "Sua simulação",
+  "body": "Segue a sua simulação...",
+  "simulate_only": true
+}

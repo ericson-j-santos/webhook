@@ -1,0 +1,34 @@
+{
+  "contracts": [
+    {
+      "id": "C-1001",
+      "cpf": "12345678901",
+      "product": "CONSIGNADO",
+      "principal": 10000.0,
+      "annual_rate": 24.0,
+      "term_months": 24,
+      "status": "ATIVO",
+      "created_at": "2025-01-15"
+    },
+    {
+      "id": "C-1002",
+      "cpf": "12345678901",
+      "product": "CARTAO",
+      "principal": 3000.0,
+      "annual_rate": 36.0,
+      "term_months": 12,
+      "status": "ATIVO",
+      "created_at": "2025-06-10"
+    },
+    {
+      "id": "C-1003",
+      "cpf": "99999999999",
+      "product": "FGTS",
+      "principal": 8000.0,
+      "annual_rate": 20.0,
+      "term_months": 18,
+      "status": "QUITADO",
+      "created_at": "2024-11-20"
+    }
+  ]
+}
